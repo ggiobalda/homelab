@@ -1,42 +1,42 @@
 # Home Server Infrastructure
-Repo per poter replicare velocemente infrastruttura dell'home server (Ubuntu Server) lanciando i servizi dockerizzati e non. I dati hostati non sono ovviamente qui.
+Repo to quickly replicate the home server infrastructure (Ubuntu Server) by launching both dockerized and non-dockerized services. The hosted data is obviously not here.
 
-Struttura archiviazione suggerita:
-- in home (sperabilmente SSD) una cartella `~/homelab` dove clonare questa repo con i docker files e una cartella `~/appdata` dove tenere dati locali dei servizi (database, cache, config, etc)
-- in un HDD i dati hostati
+Suggested storage structure:
+- in home (hopefully SSD) a `~/homelab` folder where to clone this repo with the docker files and a `~/appdata` folder where to keep local service data (database, cache, config, etc)
+- in an HDD the hosted data
 
-In entrambe creare una directory per servizio. 
+In both create a directory per service. 
 
-Sia Jellyfin (`/dev/dri`) sia Immich (`quicksync` in `extends`) presuppongono una CPU Intel con grafica integrata
+Both Jellyfin (`/dev/dri`) and Immich (`quicksync` in `extends`) assume an Intel CPU with integrated graphics. Change their docker files accordingly to your hardware.
 
-## 1. Ripristino servizi dockerizzati
-Servizi inclusi:
-- Audiobookshelf (Audiolibri + Podcast)
-- Immich (Foto)
-- Jellyfin (Film + Serie Tv)
+## 1. Restoring dockerized services
+Included services:
+- Audiobookshelf (Audiobooks + Podcasts)
+- Immich (Photos)
+- Jellyfin (Movies + TV Series)
 - Kiwix (Offline Wiki)
-- Navidrome (Musica)
+- Navidrome (Music)
 - QbitTorrent (Torrent client)
 
-1. Clona questo repository in `~/homelab`
-2. Crea la directory `~/appdata` con una sottodirectory per servizio (eccetto kiwix - non ne ha bisogno in quanto stateless)
+1. Clone this repository into `~/homelab`
+2. Create the `~/appdata` directory with a subdirectory per service (except kiwix - it doesn't need it as it is stateless)
 	```
 	mkdir ~/appdata
-	mkdir ~/appdata/<servizio>
+	mkdir ~/appdata/<service>
 	```
-3. Copia il file `.env` e configura i segreti
+3. Copy the `.env` file and configure the secrets
 	```bash
 	cd ~/homelab
 	cp .env.example .env
 	nano .env
    	```
-4. Avvia i servizi:
+4. Start the services:
 	```bash
 	docker compose up -d
 	```
 
-## 2. Servizi di sistema
-Da reinstallare manualmente sul nuovo server.
+## 2. System services
+To be reinstalled manually on the new server.
 
 ### Tailscale
 ```bash
@@ -45,14 +45,14 @@ sudo tailscale up
 ```
 
 ### Cockpit
-Interfaccia web sulla porta 9090.
+Web interface on port 9090.
 ```bash
 sudo apt update && sudo apt install -y cockpit
 sudo systemctl enable --now cockpit.socket
 ```
 
 ### Syncthing
-Interfaccia web sulla porta 8384. Dati e configurazione in `~/syncthing`.
+Web interface on port 8384. Data and configuration in `~/syncthing`.
 ```bash
 sudo apt install syncthing
 sudo systemctl enable --now syncthing@$USER.service
